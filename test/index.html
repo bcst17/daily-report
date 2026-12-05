@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>台北一區・小鎮村守護篇</title>
+<title>台北一區・聖誕奇蹟篇</title>
 
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
@@ -11,212 +11,300 @@
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="小女警出擊">
+<meta name="apple-mobile-web-app-title" content="聖誕奇蹟篇">
 
 <style>
 :root {
-  /* 💖 飛天小女警 Pop-Art 美式漫畫配色 */
-  --bg-pink: #FF4081;         /* 小鎮村熱血粉紅 */
-  --primary-dark: #000000;    /* 漫畫粗黑邊線 */
-  --primary: #E91E63;         /* 花花粉紅 */
-  --bubbles-blue: #03A9F4;    /* 泡泡水藍 */
-  --buttercup-green: #4CAF50; /* 毛毛亮綠 */
-  --accent-yellow: #FFEB3B;   /* 星星亮黃 */
-  --accent-red: #F44336;      /* 爆炸紅/警告色 */
-  --card-bg: #FFFFFF;         /* 純白底色突顯漫畫感 */
+  /* 🎅❄️ 經典聖誕紅 × 純雪白主調 (沉穩墨綠點綴) */
+  --bg-red-top: #C62828;       /* 聖誕亮紅 */
+  --bg-red-deep: #7A1111;      /* 絲絨深紅 */
+  --primary-dark: #4A1515;     /* 主文字深酒紅 (溫潤高對比) */
+  --xmas-red: #D32F2F;         /* 聖誕正紅 / 蜘蛛人紅 */
+  --xmas-red-dark: #8E1515;    /* 深紅陰影 */
+  --xmas-red-light: #FFF1F2;   /* 柔和淺雪紅底色 */
+  --xmas-green: #1B5E3A;       /* 沉穩聖誕松綠 (點綴用) */
+  --xmas-green-ink: #123D27;   /* 質感墨綠 (分頁選中主色) */
+  --xmas-green-dark: #092215;  /* 極深墨綠陰影 */
+  --xmas-green-light: #EBF5EE; /* 極淺綠徽章底色 */
+  --snow-white: #FFFFFF;       /* 純淨雪白 */
+  --border: #F2D7D7;           /* 淡粉雪邊框 */
+  --card-bg: #FFFFFF;          /* 純白卡片底色 */
 }
 
-*,*::before,*::after{ box-sizing:border-box; }
+*,*::before,*::after { box-sizing: border-box; }
 
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"Microsoft JhengHei",system-ui,sans-serif;
-  margin:0;
-  padding:20px 28px 90px;
-  /* 💖 經典的小女警愛心擴散漸層背景 */
-  background: radial-gradient(circle at center, #FF80AB 0%, #F50057 60%, #C51162 100%);
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", system-ui, sans-serif;
+  margin: 0;
+  /* 保留 28px 左右安全區，防止不同尺寸手機裁切裝飾圖片 */
+  padding: 20px 28px 90px;
+  color: #332222;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+
+  /* 🎅🕸️ 聖誕紅白主視覺背景 + 雪白柔光 + 極淡白色蜘蛛網放射紋理 */
+  background-color: #9E1919;
+  background-image:
+    radial-gradient(circle at 50% 8%, rgba(255, 255, 255, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.1) 0%, transparent 42%),
+    repeating-radial-gradient(circle at 50% 0%, transparent 0, transparent 48px, rgba(255, 255, 255, 0.065) 49px, transparent 50px),
+    repeating-conic-gradient(from 0deg at 50% 0%, transparent 0deg 29deg, rgba(255, 255, 255, 0.045) 29.5deg 30deg),
+    linear-gradient(180deg, var(--bg-red-top) 0%, #9E1919 52%, var(--bg-red-deep) 100%);
   background-attachment: fixed;
-  display:flex;
-  justify-content:center;
-  color:#333;
-  overflow-x:hidden;
 }
 
-.container{
-  width:100%;
-  max-width:520px;
-  margin-left:auto;
-  margin-right:auto;
+.container {
+  width: 100%;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
   position: relative;
   z-index: 2;
 }
 
-/* 🖍️ 標題配置 (美式漫畫字體感) */
-h1 { 
-  text-align: center; 
-  margin: 10px 0 30px; 
-  font-size: 21px; 
+/* 🎅 標題配置 (強制單行顯示，雪白字體配深紅立體陰影) */
+h1 {
+  text-align: center;
+  margin: 10px 0 30px;
+  font-size: 21px;
   font-weight: 900;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 6px; 
-  color: #FFFFFF;
-  /* 漫畫風厚重黑色文字陰影 */
-  text-shadow: 2px 2px 0 var(--primary-dark), -2px -2px 0 var(--primary-dark), 2px -2px 0 var(--primary-dark), -2px 2px 0 var(--primary-dark), 4px 4px 0 rgba(0,0,0,0.5);
+  gap: 6px;
+  color: var(--snow-white);
+  text-shadow: 0 2px 0 var(--xmas-red-dark), 0 0 14px rgba(255, 255, 255, 0.35), 0 4px 8px rgba(0, 0, 0, 0.35);
   letter-spacing: 1px;
-  flex-wrap: nowrap; 
+  flex-wrap: nowrap;
   white-space: nowrap;
 }
 
-/* 左側裝飾：花花或泡泡 (支援 png/gif) */
+/* 左側標題圖示：建議放 蜘蛛人聖誕裝扮 (支援 png/gif) */
 h1::before {
   content: "";
   display: block;
-  width: 60px; 
+  width: 60px;
   height: 60px;
-  background: url("ppg_left.gif") no-repeat center;
+  background: url("spidey_left.png") no-repeat center;
   background-size: contain;
   flex-shrink: 0;
-  filter: drop-shadow(2px 2px 0px #000) drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
 }
 
-/* 右側裝飾：毛毛或尤教授 (支援 png/gif) */
+/* 右側標題圖示：建議放 蜘蛛人聖誕裝扮 (支援 png/gif) */
 h1::after {
   content: "";
   display: block;
-  width: 60px; 
+  width: 60px;
   height: 60px;
-  background: url("ppg_right.gif") no-repeat center;
+  background: url("spidey_right.png") no-repeat center;
   background-size: contain;
   flex-shrink: 0;
-  filter: drop-shadow(2px 2px 0px #000) drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
 }
 
-.subtitle{ text-align:center; font-size:14px; color: #FFFFFF; margin-bottom:8px; font-weight: 900; letter-spacing: 1px; text-shadow: 1px 1px 0 #000;}
-
-/* 🔹 分頁標籤 (對話框風格) */
-.tab-header{
-  display:flex;
-  gap:10px;
-  margin-bottom:60px;    
-  position: relative;     
-  z-index: 1;             
+.subtitle {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--xmas-red);
+  margin-bottom: 8px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
 }
 
-.tab-header button{
-  flex:1;
-  padding:12px 0;
-  border-radius:12px;
-  border:3px solid var(--primary-dark);
-  background: #FFFFFF;
-  font-size:15px;
+/* 🔹 分頁標籤 (純雪白按鈕，選中時為沉穩「質感墨綠」) */
+.tab-header {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 62px;
+  position: relative;
+  z-index: 1;
+}
+
+.tab-header button {
+  flex: 1;
+  padding: 12px 0;
+  border-radius: 14px;
+  border: 2.5px solid var(--snow-white);
+  background: rgba(255, 255, 255, 0.96);
+  font-size: 15px;
   font-weight: 900;
-  color: var(--primary-dark);
+  color: var(--xmas-red-dark);
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
-  box-shadow: 4px 4px 0px var(--primary-dark);
+  box-shadow: 0 4px 0px #690E0E, 0 6px 12px rgba(0, 0, 0, 0.25);
   letter-spacing: 1px;
 }
 
 .tab-header button:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0px 0px 0px var(--primary-dark);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0px #690E0E;
 }
 
 .tab-header button.active {
-  background: var(--accent-yellow) !important; /* 點擊後變亮黃色 */
-  color: var(--primary-dark) !important;
+  background: linear-gradient(135deg, #164930 0%, #0D2E1E 100%) !important;
+  color: var(--snow-white) !important;
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 0px var(--xmas-green-dark), 0 0 14px rgba(255, 255, 255, 0.35);
 }
 
-.section{
-  background: var(--card-bg);
-  border-radius:16px;
-  border:4px solid var(--primary-dark);
-  padding:20px 16px;
-  margin-bottom:15px;
-  position:relative;
-  overflow: visible !important; 
-  /* 漫畫風厚實陰影 */
-  box-shadow: 6px 6px 0px var(--primary-dark);
+/* 🍬 主內容卡片區 (經典紅白聖誕拐杖糖斜紋邊框) */
+.section {
+  background:
+    linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    repeating-linear-gradient(
+      -45deg,
+      #D32F2F 0px, #D32F2F 13px,
+      #FFFFFF 13px, #FFFFFF 26px
+    ) border-box;
+  border-radius: 20px;
+  border: 5px solid transparent;
+  padding: 22px 16px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: visible !important;
+  box-shadow: 0 12px 28px rgba(74, 10, 10, 0.4), 0 0 0 2px rgba(255, 255, 255, 0.4);
 }
 
-/* 左側裝飾：化學物 X 或是其他小物件 (png/gif) */
+/* 卡片左上方小裝飾：預留給自行上傳的圖示 (png/gif) */
 .section::before {
   content: "";
   position: absolute;
-  top: -62px; 
-  left: 30%;
+  top: -62px;
+  left: 16%;
   transform: rotate(0deg);
-  width: 60px; 
-  height: 60px;
-  background: url("chem_x_deco.gif") no-repeat center;
+  width: 64px;
+  height: 64px;
+  background: url("spidey_deco1.png") no-repeat center;
   background-size: contain;
-  z-index: 10;            
+  z-index: 10;
   pointer-events: none;
-  filter: drop-shadow(2px 2px 0px #000);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
 }
 
-/* 右上方大裝飾：魔人啾啾或是愛心大背板 (png/gif) */
+/* 卡片正上方/右上方主裝飾：預留給自行上傳的聖誕蜘蛛人主圖 (png/gif) */
+/* 若只想放一張大圖居中，可將 left 改為 50% */
 .section::after {
-  content: ""; 
-  position: absolute; 
-  z-index: 10;            
-  top: -117px;    
+  content: "";
+  position: absolute;
+  z-index: 10;
+  top: -116px;
   left: 65%;
   transform: translateX(-50%);
-  width: 170px;   
-  height: 170px; 
-  background: url("mojo_deco.gif") no-repeat center;
+  width: 170px;
+  height: 170px;
+  background: url("spidey_deco2.png") no-repeat center;
   background-size: contain;
-  pointer-events: none;   
-  filter: drop-shadow(3px 3px 0px rgba(0,0,0,0.8));
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
 }
 
-.section h2{ margin:0 0 15px; font-size:19px; font-weight:900; color: var(--primary-dark); border-left: 6px solid var(--primary); padding-left: 10px; letter-spacing: 1px;}
-
-label{ display:block;font-size:14px;margin-top:4px; color: #000; font-weight: 900; }
-
-input,select{
-  width:100%;
-  padding:12px; font-size:15px; font-weight:900; color:var(--primary-dark);
-  margin-top:6px; margin-bottom:12px;
-  border-radius:8px; border:3px solid var(--primary-dark);
-  background:#F5F5F5;
-  box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05);
+.section h2 {
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--primary-dark);
+  border-left: 6px solid var(--xmas-red);
+  padding-left: 10px;
+  letter-spacing: 0.5px;
 }
 
-input:focus, select:focus{
+label {
+  display: block;
+  font-size: 14px;
+  margin-top: 4px;
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-top: 6px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: #FFF9F9;
+  transition: all 0.2s;
+}
+
+input:focus, select:focus {
   outline: none;
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.4);
+  border-color: var(--xmas-red);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.16);
 }
 
-/* =============== 💖 飛天小女警動態特效 =============== */
-.powerpuff-effects span {
-  position:fixed; 
-  top:-50px;
-  display:block;
-  font-size: 24px;
-  animation: fallDown linear infinite;
+/* =============== ❄️☃️ 冬日漫天雪花與雪人動態特效 =============== */
+.spidey-xmas-effects span {
+  position: fixed;
+  top: -50px;
+  display: block;
+  font-size: 20px;
+  animation: snowFall linear infinite;
   opacity: 0;
   z-index: 0;
   pointer-events: none;
-  filter: drop-shadow(2px 2px 0px #000); /* 給飄落物加上漫畫黑邊 */
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.75));
 }
 
-.powerpuff-effects span:nth-child(1) { left: 8%;  animation-delay: 0s;   animation-duration: 12s; }
-.powerpuff-effects span:nth-child(2) { left: 20%; animation-delay: 4s;   animation-duration: 16s; font-size: 28px;}
-.powerpuff-effects span:nth-child(3) { left: 40%; animation-delay: 1.5s; animation-duration: 14s; }
-.powerpuff-effects span:nth-child(4) { left: 60%; animation-delay: 7s;   animation-duration: 18s; font-size: 20px;}
-.powerpuff-effects span:nth-child(5) { left: 75%; animation-delay: 0.5s; animation-duration: 11s; }
-.powerpuff-effects span:nth-child(6) { left: 90%; animation-delay: 5s;   animation-duration: 15s; font-size: 30px;}
-.powerpuff-effects span:nth-child(7) { left: 50%; animation-delay: 9s;   animation-duration: 13s; }
+/* 多層次雪花與雪人：分散位置、尺寸與落下速度，營造濃厚冬季氛圍 */
+.spidey-xmas-effects span:nth-child(1)  { left: 3%;  animation-delay: -2s;  animation-duration: 12s; font-size: 16px; }
+.spidey-xmas-effects span:nth-child(2)  { left: 10%; animation-delay: -7s;  animation-duration: 16s; font-size: 24px; }
+.spidey-xmas-effects span:nth-child(3)  { left: 17%; animation-delay: -1s;  animation-duration: 11s; font-size: 14px; }
+.spidey-xmas-effects span:nth-child(4)  { left: 24%; animation-delay: -5s;  animation-duration: 18s; font-size: 25px; }
+.spidey-xmas-effects span:nth-child(5)  { left: 31%; animation-delay: -9s;  animation-duration: 14s; font-size: 18px; }
+.spidey-xmas-effects span:nth-child(6)  { left: 39%; animation-delay: -3s;  animation-duration: 13s; font-size: 22px; }
+.spidey-xmas-effects span:nth-child(7)  { left: 46%; animation-delay: -11s; animation-duration: 17s; font-size: 15px; }
+.spidey-xmas-effects span:nth-child(8)  { left: 53%; animation-delay: -4s;  animation-duration: 15s; font-size: 26px; }
+.spidey-xmas-effects span:nth-child(9)  { left: 61%; animation-delay: -8s;  animation-duration: 12s; font-size: 17px; }
+.spidey-xmas-effects span:nth-child(10) { left: 68%; animation-delay: -2s;  animation-duration: 19s; font-size: 21px; }
+.spidey-xmas-effects span:nth-child(11) { left: 75%; animation-delay: -6s;  animation-duration: 14s; font-size: 15px; }
+.spidey-xmas-effects span:nth-child(12) { left: 82%; animation-delay: -10s; animation-duration: 17s; font-size: 25px; }
+.spidey-xmas-effects span:nth-child(13) { left: 88%; animation-delay: -3s;  animation-duration: 11s; font-size: 19px; }
+.spidey-xmas-effects span:nth-child(14) { left: 94%; animation-delay: -7s;  animation-duration: 15s; font-size: 14px; }
+.spidey-xmas-effects span:nth-child(15) { left: 49%; animation-delay: -1s;  animation-duration: 13s; font-size: 20px; }
 
-@keyframes fallDown {
-  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+@keyframes snowFall {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
   10%  { opacity: 0.9; }
-  80%  { opacity: 0.9; }
-  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  50%  { transform: translateY(55vh) translateX(18px) rotate(180deg); opacity: 0.85; }
+  85%  { opacity: 0.75; }
+  100% { transform: translateY(110vh) translateX(-14px) rotate(360deg); opacity: 0; }
+}
+
+/* 🔔 網頁內建通知吐司 (雪白卡片配聖誕紅框) */
+#toast-notification {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-120px);
+  background: var(--snow-white);
+  color: var(--primary-dark);
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: 3px solid var(--xmas-red);
+  box-shadow: 0 10px 25px rgba(74, 10, 10, 0.4);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 90%;
+  width: 360px;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.17, 0.67, 0.35, 1.2);
+  white-space: pre-line;
+}
+
+#toast-notification.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
 }
 
 .hidden { display: none !important; }
@@ -224,38 +312,49 @@ input:focus, select:focus{
 </head>
 
 <body>
-<!-- 💖 替換為飛天小女警的動態特效 💖 -->
-<div class="powerpuff-effects">
-  <span>💖</span>
-  <span>⭐</span>
-  <span>🫧</span>
-  <span>🧪</span>
-  <span>💖</span>
-  <span>⭐</span>
-  <span>🫧</span>
+<!-- ❄️ 漫天雪花與雪人飄落特效 ☃️ -->
+<div class="spidey-xmas-effects">
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
+  <span>❄️</span>
 </div>
 
+<!-- 🔔 內建訊息通知條 -->
+<div id="toast-notification" role="status" aria-live="polite"></div>
+
 <div class="container">
-  <h1>台北一區・小鎮村守護篇</h1>
-  
+  <h1>台北一區・聖誕奇蹟篇</h1>
+
   <header class="tab-header">
-    <button id="tab-history" type="button">拯救日誌</button>
-    <button id="tab-huddle" type="button" class="active">小鎮村巡邏</button>
-    <button id="tab-plan" type="button">打擊犯罪計畫</button>
+    <button id="tab-history" type="button">聖誕日誌</button>
+    <button id="tab-huddle" type="button" class="active">今日出擊</button>
+    <button id="tab-plan" type="button">送禮計畫</button>
   </header>
 
   <section id="huddle-view" class="section">
-    <h2>當月正義能量完成度</h2>
+    <h2>當月聖誕任務完成度</h2>
     <div id="progress-dashboard">
-      <p style="text-align:center; color:var(--primary-dark); font-size:14px; font-weight:900;">連線至尤教授實驗室中...</p>
+      <p style="text-align:center; color:var(--primary-dark); font-size:14px; font-weight:800;">蜘蛛感應掃描中...</p>
     </div>
   </section>
 
   <section id="plan-view" class="section hidden">
-    <h2>個人月度打擊計畫</h2>
-    <label for="plan-name-select">1. 選擇小女警隊員：</label>
+    <h2>個人月度送禮計畫</h2>
+    <label for="plan-name-select">1. 選擇好鄰居隊員：</label>
     <select id="plan-name-select">
-      <option value="">-- 小鎮村全體守護者 --</option>
+      <option value="">-- 台北一區蜘蛛小隊 --</option>
     </select>
 
     <div style="display: flex; gap: 10px; margin-top: 10px;">
@@ -283,30 +382,31 @@ input:focus, select:focus{
   </section>
 
   <section id="history-view" class="section hidden">
-    <h2>每月拯救回顧</h2>
-    <p class="subtitle" style="color:#000;">點擊愛心查看紀錄，點擊空白處聯絡市長</p>
+    <h2>每月聖誕回顧</h2>
+    <p class="subtitle">點擊聖誕樹查看紀錄，點擊空白處回報總部</p>
     <div id="starry-map-container" style="margin-top: 20px;">
-      <p style="text-align:center; color:var(--primary-dark); font-size:14px; font-weight:900;">正在翻閱小鎮村日誌...</p>
+      <p style="text-align:center; color:var(--primary-dark); font-size:14px; font-weight:800;">正在開啟聖誕奇蹟日誌...</p>
     </div>
   </section>
 
-  <!-- 彈窗 (歷史詳細資料) -->
-  <div id="history-modal" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0, 0, 0, 0.7); backdrop-filter:blur(4px); z-index:1000; display:flex; justify-content:center; align-items:center; padding:20px;">
-    <div style="background:#FFFFFF; width:100%; max-width:420px; border-radius:16px; padding:25px; position:relative; border: 5px solid var(--primary-dark); box-shadow: 8px 8px 0px rgba(255, 64, 129, 0.8);">
+  <!-- 彈窗 (歷史詳細資料：紅白聖誕拐杖糖風格) -->
+  <div id="history-modal" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(90, 12, 12, 0.8); backdrop-filter:blur(5px); z-index:1000; display:flex; justify-content:center; align-items:center; padding:20px;">
+    <div style="background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, repeating-linear-gradient(-45deg, #D32F2F 0px, #D32F2F 12px, #FFFFFF 12px, #FFFFFF 24px) border-box; width:100%; max-width:420px; border-radius:20px; padding:24px; position:relative; border: 5px solid transparent; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);">
       <div id="modal-content"></div>
-      <button onclick="closeModal()" style="margin-top:24px; width:100%; background:var(--accent-yellow); color:var(--primary-dark); border:3px solid var(--primary-dark); padding:16px; border-radius:12px; font-size:17px; font-weight:900; cursor:pointer; box-shadow: 4px 4px 0px var(--primary-dark); transition:all 0.1s; letter-spacing: 2px;">返回小鎮村 (關閉)</button>
+      <button onclick="closeModal()" style="margin-top:22px; width:100%; background:#FFF1F2; color:var(--xmas-red-dark); border:2px solid var(--xmas-red); padding:14px; border-radius:12px; font-size:16px; font-weight:900; cursor:pointer; box-shadow: 0 3px 0px var(--xmas-red); transition:all 0.15s; letter-spacing: 1px;">收網返回 (關閉)</button>
     </div>
   </div>
 </div>
 
 <script>
-console.log("💖 Powerpuff Girls Edition app.js loaded!");
+console.log("🎅❄️ Spider-Man Red & White Christmas Edition app.js loaded!");
 
 const STORAGE_PREFIX = "daily-report-test-";
 const PROGRESS_API_URL = "https://script.google.com/macros/s/AKfycbyrm3inO0h3qQf3hpKGCuQrNk68clolrYTXo5ncwEblDghytWB29dMIKA1LenjyIAr0qw/exec";
 let globalHistoryData = {};
+let toastTimer = null;
 
-// ===== ↓↓↓ 當月計畫資料庫 (後台輸入區) ↓↓↓ =====
+// ===== ↓↓↓ 當月計畫資料庫 (後台輸入區：可直接在此更新 12 月份計畫) ↓↓↓ =====
 const monthlyData = {
   "郭孟鑫": [
     { content: "站前 Zeal 名單聯繫", target: "11 月完成 10 筆聯繫", customerType: "舊客", itemType: "HA" },
@@ -361,7 +461,7 @@ const monthlyData = {
     { content: "金山南周遭名單，HA潛客聯繫 ( 雙耳中度以上 )，若 2025 打完可以往 2024 延伸，邀約進店", target: "11 月完成 10 筆資料確認", customerType: "潛客", itemType: "HA" }
   ],
   "姚孟妍": [
-    { content: "電話聯繫過保用戶 / 近 3-12 個月有進店 / 無固定人員服務之用戶，待旻諺整理名單後提供", target: "11 月完成 50 通聯繫", customerType: "舊客", itemType: "HA" },
+    { content: "電話聯繫過保用戶 / 近 3-12 個月有進店 / 無固定人員服務之用戶", target: "11 月完成 25 通聯繫", customerType: "舊客", itemType: "HA" },
     { content: "提升於站前接觸客戶機會，針對台大睡眠中心轉介出來的HST新客，統一由孟妍聯繫邀約導入站前，同時針對該類客戶分享PTA服務流程", target: "11 月起執行", customerType: "新客", itemType: "RS" },
     { content: "落實試聽前後的個案討論", target: "每月至少兩位試聽討論(新舊客不限)", customerType: "新客", itemType: "HA" }
   ],
@@ -371,6 +471,36 @@ const monthlyData = {
     { content: "試聽人數足夠，現階段提升成交率，落實試聽前後的討論", target: "每位試聽前聯繫旻諺，並完成事後討論(新舊客不限)", customerType: "新客", itemType: "HA" }
   ],
 };
+
+// ===== 通用工具函式 =====
+function $(id) { return document.getElementById(id); }
+function v(id) { const el = $(id); return String(el ? (el.value ?? "") : "").trim(); }
+function num(val) {
+    const s = String(val ?? "").trim();
+    if (s === "") return 0;
+    const x = Number(s);
+    return Number.isFinite(x) ? x : 0;
+}
+
+/**
+ * 顯示內建通知訊息
+ * @param {string} message - 顯示文字
+ * @param {boolean} isError - 是否為錯誤提示
+ */
+function showToast(message, isError = false) {
+    const toast = $("toast-notification");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.style.borderColor = isError ? "var(--xmas-red)" : "var(--xmas-green-ink)";
+    toast.style.background = isError ? "#FFF1F2" : "#FFFFFF";
+    toast.style.color = isError ? "var(--xmas-red-dark)" : "var(--primary-dark)";
+    toast.classList.add("show");
+
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3600);
+}
 
 function getCurrentDateStr() {
     const input = document.getElementById("date");
@@ -395,15 +525,6 @@ function addDaysToDateStr(dateStr, delta) {
 }
 
 function storageKey(dateStr) { return `${STORAGE_PREFIX}${dateStr}`; }
-function $(id) { return document.getElementById(id); }
-function v(id) { const el = $(id); return String(el ? (el.value ?? "") : "").trim(); }
-function num(val) {
-    const s = String(val ?? "").trim();
-    if (s === "") return 0;
-    const x = Number(s);
-    return Number.isFinite(x) ? x : 0;
-}
-
 function hasDataOnDate(dateStr) { return localStorage.getItem(storageKey(dateStr)) != null; }
 function loadByDate(dateStr) {
     const raw = localStorage.getItem(storageKey(dateStr));
@@ -420,17 +541,18 @@ function findPrevDateWithData(fromDateStr, maxLookbackDays = 60) {
     return null;
 }
 
+// ===== 分頁切換邏輯 =====
 function showView(view) {
-    const views = { 
-        'huddle': $('huddle-view'), 
-        'plan': $('plan-view'), 
-        'history': $('history-view') 
+    const views = {
+        'huddle': $('huddle-view'),
+        'plan': $('plan-view'),
+        'history': $('history-view')
     };
-    
-    const tabs = { 
-        'huddle': $('tab-huddle'), 
-        'plan': $('tab-plan'), 
-        'history': $('tab-history') 
+
+    const tabs = {
+        'huddle': $('tab-huddle'),
+        'plan': $('tab-plan'),
+        'history': $('tab-history')
     };
 
     Object.keys(views).forEach(key => {
@@ -449,7 +571,7 @@ function showView(view) {
     }
 }
 
-// ===== 討伐計畫渲染 (漫畫風設計) =====
+// ===== 送禮計畫渲染 (紅白主調，沉穩墨綠點綴) =====
 function initPlanTab() {
     const selectName = $("plan-name-select");
     const selectCustomer = $("filter-customer");
@@ -458,7 +580,7 @@ function initPlanTab() {
 
     if (!selectName || !container) return;
 
-    selectName.innerHTML = '<option value="">-- 小鎮村全體守護者 --</option>';
+    selectName.innerHTML = '<option value="">-- 台北一區蜘蛛小隊 --</option>';
     Object.keys(monthlyData).forEach(name => {
         const opt = document.createElement("option");
         opt.value = name;
@@ -473,7 +595,7 @@ function initPlanTab() {
 
         container.innerHTML = "";
         let tasksToFilter = [];
-        
+
         if (selectedName === "") {
             Object.entries(monthlyData).forEach(([name, tasks]) => {
                 tasks.forEach(task => {
@@ -494,43 +616,42 @@ function initPlanTab() {
         });
 
         if (filteredData.length === 0) {
-            container.innerHTML = '<p style="text-align:center; color:#FFF; text-shadow: 1px 1px 0 #000; font-size:15px; margin-top:20px; font-weight:900;">目前小鎮村非常和平！</p>';
+            container.innerHTML = '<p style="text-align:center; color:#8A5A5A; font-size:15px; margin-top:20px; font-weight:800;">聖誕夜目前無符合條件的任務 ❄️</p>';
             return;
         }
 
         filteredData.forEach((plan, index) => {
             const planEl = document.createElement("div");
-            // 漫畫框卡片
-            planEl.style.cssText = "background: #fff; border: 3px solid var(--primary-dark); border-radius: 12px; padding: 18px; margin-bottom: 20px; box-shadow: 4px 4px 0px var(--primary-dark); position:relative;";
-            
-            // 標籤顏色：花花(粉)、泡泡(藍)、毛毛(綠)
-            const custColor = plan.customerType === '潛客' ? 'var(--buttercup-green)' : (plan.customerType === '新客' ? 'var(--bubbles-blue)' : 'var(--primary)'); 
-            const itemColor = plan.itemType === 'RS' ? 'var(--buttercup-green)' : (plan.itemType === '保健' ? 'var(--accent-yellow)' : 'var(--bubbles-blue)');
+            planEl.style.cssText = "background: #FFFFFF; border: 2px solid var(--border); border-left: 7px solid var(--xmas-red); border-radius: 14px; padding: 18px; margin-bottom: 18px; box-shadow: 0 5px 14px rgba(158, 25, 25, 0.08); position:relative;";
+
+            // 圓形標籤：以聖誕紅、暖雪紅為主，僅「潛客 / RS」以沉穩墨綠作小點綴
+            const custColor = plan.customerType === '潛客' ? 'var(--xmas-green)' : (plan.customerType === '新客' ? '#E57373' : 'var(--xmas-red)');
+            const itemColor = plan.itemType === 'RS' ? 'var(--xmas-green)' : (plan.itemType === '保健' ? '#B71C1C' : '#E53935');
 
             const custAbbr = plan.customerType ? plan.customerType.substring(0, 1) : '?';
             const itemAbbr = plan.itemType ? plan.itemType.substring(0, 1) : '?';
-            const tagCircleStyle = "display:inline-flex; justify-content:center; align-items:center; width:28px; height:28px; border-radius:50%; color:#FFF; font-size:14px; font-weight:900; box-sizing:border-box; border:2px solid var(--primary-dark); text-shadow: 1px 1px 0 #000;";
+            const tagCircleStyle = "display:inline-flex; justify-content:center; align-items:center; width:28px; height:28px; border-radius:50%; color:#FFFFFF; font-size:13px; font-weight:900; box-sizing:border-box; border: 2px solid #FFFFFF; box-shadow: 0 2px 5px rgba(0,0,0,0.18);";
 
             planEl.innerHTML = `
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px; border-bottom: 3px solid var(--primary-dark); padding-bottom: 10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px; border-bottom: 2px dashed #F2D7D7; padding-bottom: 10px;">
                     <div>
-                        <div style="font-weight: 900; color: var(--primary-dark); font-size: 19px; letter-spacing:1px;">${plan.staffName}</div>
-                        <div style="font-size: 12px; color: #555; margin-top: 4px; font-weight:900;">緊急任務 #${index + 1}</div>
+                        <div style="font-weight: 900; color: var(--primary-dark); font-size: 19px;">${plan.staffName}</div>
+                        <div style="font-size: 12px; color: #8A5A5A; margin-top: 4px; font-weight:800;">聖誕任務 #${index + 1}</div>
                     </div>
                     <div style="display:flex; gap: 8px; align-items:center;">
                         <span style="${tagCircleStyle} background:${custColor};" title="${plan.customerType || '未分類'}">${custAbbr}</span>
                         <span style="${tagCircleStyle} background:${itemColor};" title="${plan.itemType || '未分類'}">${itemAbbr}</span>
                     </div>
                 </div>
-                
-                <div style="margin-bottom: 16px;">
-                    <div style="font-weight: 900; color: var(--primary); font-size: 14px; margin-bottom: 6px; letter-spacing:1px; text-shadow:1px 1px 0 rgba(0,0,0,0.1);">巡邏路線</div>
-                    <div style="font-size: 15px; line-height: 1.6; color: #222; text-align: justify; font-weight:700;">${plan.content}</div>
+
+                <div style="margin-bottom: 14px;">
+                    <div style="font-weight: 900; color: var(--xmas-red); font-size: 13.5px; margin-bottom: 5px;">送禮路線</div>
+                    <div style="font-size: 15px; line-height: 1.6; color: #2B1E1E; text-align: justify; font-weight:600;">${plan.content}</div>
                 </div>
 
                 <div>
-                    <div style="font-weight: 900; color: var(--bubbles-blue); font-size: 14px; margin-bottom: 6px; letter-spacing:1px; text-shadow:1px 1px 0 rgba(0,0,0,0.1);">打擊目標</div>
-                    <div style="font-size: 15px; line-height: 1.6; color: #555; text-align: justify; font-weight:700;">${plan.target}</div>
+                    <div style="font-weight: 900; color: var(--xmas-green); font-size: 13.5px; margin-bottom: 5px;">聖誕目標</div>
+                    <div style="font-size: 15px; line-height: 1.6; color: #5C4747; text-align: justify; font-weight:600;">${plan.target}</div>
                 </div>
             `;
             container.appendChild(planEl);
@@ -541,7 +662,7 @@ function initPlanTab() {
     renderPlans();
 }
 
-// ===== 進度條渲染 (化學物 X 能量條) =====
+// ===== 進度條渲染 (紅白拐杖糖衝刺 / 沉穩墨綠達標點綴) =====
 async function fetchAndRenderProgress() {
     const container = $("progress-dashboard");
     if (!container) return;
@@ -549,12 +670,12 @@ async function fetchAndRenderProgress() {
     try {
         const response = await fetch(PROGRESS_API_URL);
         if (!response.ok) throw new Error("網路請求失敗");
-        
-        const tasks = await response.json(); 
-        container.innerHTML = ""; 
+
+        const tasks = await response.json();
+        container.innerHTML = "";
 
         if (tasks.length === 0) {
-            container.innerHTML = "<p style='text-align:center; color:var(--primary-dark); font-weight:900;'>目前沒有犯罪事件發生！</p>";
+            container.innerHTML = "<p style='text-align:center; color:#8A5A5A; font-weight:800;'>本月尚無聖誕任務</p>";
             return;
         }
 
@@ -566,28 +687,35 @@ async function fetchAndRenderProgress() {
 
         Object.entries(groupedTasks).forEach(([staffName, staffTasks]) => {
             const taskRowsHtml = staffTasks.map(task => {
-                // 滿能量 (泡泡藍) 與 警告能量 (爆炸紅)
-                const barColor = task.percent >= 80 ? "var(--bubbles-blue)" : "var(--accent-red)"; 
+                // 高達成 (>=80%) 以沉穩墨綠點綴表示成功，衝刺中 (<80%) 使用聖誕紅白斜紋
+                const isHigh = task.percent >= 80;
+                const barColor = isHigh ? "var(--xmas-green)" : "var(--xmas-red)";
+                const badgeBg = isHigh ? "var(--xmas-green-light)" : "var(--xmas-red-light)";
+                const barBg = isHigh
+                    ? "linear-gradient(90deg, #164930 0%, #246F48 100%)"
+                    : "repeating-linear-gradient(-45deg, #D32F2F 0px, #D32F2F 10px, #EF6C6C 10px, #EF6C6C 20px)";
+
                 return `
-                    <div style="margin-bottom: 22px;">
-                        <div style="display:flex; justify-content:space-between; align-items:end; margin-bottom:8px;">
-                            <span style="font-size:15px; font-weight:900; color:var(--primary-dark);">${task.taskName}</span>
-                            <span style="font-weight:900; color:${barColor}; font-size:15px; background:#F5F5F5; padding:2px 8px; border-radius:6px; border: 2px solid var(--primary-dark); text-shadow: 1px 1px 0px rgba(0,0,0,0.1);">${task.completed} / ${task.target}</span>
+                    <div style="margin-bottom: 20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:end; margin-bottom:8px; gap:8px;">
+                            <span style="font-size:15px; font-weight:800; color:var(--primary-dark);">${task.taskName}</span>
+                            <span style="font-weight:900; color:${barColor}; font-size:14.5px; background:${badgeBg}; padding:2px 9px; border-radius:8px; border: 1.5px solid ${barColor}55; white-space:nowrap;">${task.completed} / ${task.target}</span>
                         </div>
-                        <div style="background:#FFF; height:18px; border-radius:10px; overflow:hidden; border: 3px solid var(--primary-dark); box-shadow: 2px 2px 0px var(--primary-dark);">
-                            <div style="background:${barColor}; width:${task.percent}%; height:100%; transition:width 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67); border-right: 3px solid var(--primary-dark);"></div>
+                        <div style="background:#FAF0F0; height:15px; border-radius:10px; overflow:hidden; border: 1.5px solid #F2D7D7; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);">
+                            <div style="background:${barBg}; width:${task.percent}%; height:100%; transition:width 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67); border-radius:10px;"></div>
                         </div>
-                        <div style="text-align:right; font-size:12px; color:#333; margin-top:6px; font-weight:900;">化學物 X 能量 ${task.percent}%</div>
+                        <div style="text-align:right; font-size:12px; color:#8A5A5A; margin-top:6px; font-weight:800;">聖誕能量 ${task.percent}%</div>
                     </div>
                 `;
             }).join("");
 
             const card = document.createElement("div");
-            card.style.cssText = "background:#fff; padding:20px; border-radius:12px; margin-bottom:20px; border:3px solid var(--primary-dark); box-shadow: 4px 4px 0px var(--primary-dark);";
-            
+            card.style.cssText = "background:#FFFFFF; padding:20px; border-radius:14px; margin-bottom:16px; border:2px solid var(--border); box-shadow: 0 5px 14px rgba(158, 25, 25, 0.08);";
+
+            // 維持乾淨人名無多餘字距，下方使用柔和虛線
             card.innerHTML = `
-                <div style="font-weight:900; font-size:19px; color:var(--primary-dark); margin-bottom:18px; border-bottom: 3px solid var(--primary-dark); padding-bottom:10px;">
-                     ${staffName} 
+                <div style="font-weight:900; font-size:19px; color:var(--primary-dark); margin-bottom:16px; border-bottom: 2px dashed #ECCACA; padding-bottom:10px;">
+                     ${staffName}
                 </div>
                 ${taskRowsHtml}
             `;
@@ -596,55 +724,55 @@ async function fetchAndRenderProgress() {
 
     } catch (error) {
         console.error("進度抓取失敗:", error);
-        container.innerHTML = `<p style="text-align:center; color:var(--primary-dark); font-size:15px; font-weight:900; background:#FFF; padding:10px; border:3px solid #000; box-shadow: 4px 4px 0 #000;">⚠️ 無法連線至尤教授實驗室</p>`;
+        container.innerHTML = `<p style="text-align:center; color:var(--xmas-red); font-size:14px; font-weight:800; background:var(--xmas-red-light); padding:12px; border-radius:10px; border:2px solid #FECACA;">⚠️ 無法連線至總部雷達系統</p>`;
     }
 }
 
-// ===== 歷史回顧與星圖 (愛心) =====
+// ===== 歷史回顧與星圖 (聖誕樹 🎄) =====
 async function renderStarryMap() {
     const container = $("starry-map-container");
     if (!container) return;
-    
-    container.innerHTML = "<p style='text-align:center; color:var(--primary-dark); font-size:14px; font-weight:900; background:#FFF; padding:10px; border:3px solid #000; box-shadow: 4px 4px 0 #000; border-radius:8px;'>正在展開熱線紀錄...</p>";
+
+    container.innerHTML = "<p style='text-align:center; color:var(--primary-dark); font-size:14px; font-weight:800;'>正在讀取年度聖誕紀錄...</p>";
 
     try {
         const response = await fetch(`${PROGRESS_API_URL}?action=getHistory`);
-        globalHistoryData = await response.json(); 
+        globalHistoryData = await response.json();
 
-        container.innerHTML = ""; 
+        container.innerHTML = "";
         const staffNames = Object.keys(monthlyData);
 
         staffNames.forEach(name => {
             const card = document.createElement("div");
-            card.style.cssText = "background:#fff; padding:16px; border-radius:12px; margin-bottom:15px; border:3px solid var(--primary-dark); box-shadow: 4px 4px 0px var(--primary-dark);";
-            
+            card.style.cssText = "background:#FFFFFF; padding:16px; border-radius:14px; margin-bottom:14px; border:2px solid var(--border); box-shadow: 0 4px 10px rgba(158, 25, 25, 0.07);";
+
             let starsHtml = "";
             for (let i = 1; i <= 12; i++) {
                 const monthKey = `${i}月`;
-                const monthPlans = globalHistoryData[name]?.[monthKey]; 
-                
-                let displayContent = ""; 
+                const monthPlans = globalHistoryData[name]?.[monthKey];
+
+                let displayContent = "";
 
                 if (monthPlans && monthPlans.length > 0) {
                     const isAllDone = monthPlans.every(p => p.status === "⭐" || p.status === "⭐️");
-                    
+
                     if (isAllDone) {
-                        displayContent = `<div style="font-size:26px; filter:drop-shadow(2px 2px 0px rgba(0,0,0,1)); transform: scale(1.15);">💖</div>`;
+                        displayContent = `<div style="font-size:25px; filter:drop-shadow(0 2px 4px rgba(18, 61, 39, 0.35)); transform: scale(1.12);">🎄</div>`;
                     } else {
-                        displayContent = `<div style="font-size:26px; filter:drop-shadow(2px 2px 0px rgba(0,0,0,0.5)); opacity:0.6;">💥</div>`;
+                        displayContent = `<div style="font-size:25px; filter:grayscale(1); opacity:0.28;">🎄</div>`;
                     }
                 }
 
                 starsHtml += `
-                    <div onclick="openHistoryDetail('${name}', '${monthKey}')" style="text-align:center; cursor:pointer; min-height:45px; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">
-                        <div style="font-size:13px; color:var(--primary-dark); margin-bottom:4px; font-weight:900;">${i}月</div>
+                    <div onclick="openHistoryDetail('${name}', '${monthKey}')" style="text-align:center; cursor:pointer; min-height:46px; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.18)'" onmouseout="this.style.transform='scale(1)'">
+                        <div style="font-size:12px; color:#7A4E4E; margin-bottom:4px; font-weight:800;">${i}月</div>
                         ${displayContent}
                     </div>
                 `;
             }
 
             card.innerHTML = `
-                <div style="font-weight:900; font-size: 16px; color:var(--primary-dark); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; letter-spacing:1px;">
+                <div style="font-weight:900; font-size: 16px; color:var(--primary-dark); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
                     <span>${name}</span>
                 </div>
                 <div style="display:grid; grid-template-columns: repeat(6, 1fr); gap:10px;">
@@ -655,103 +783,105 @@ async function renderStarryMap() {
         });
     } catch (error) {
         console.error("讀取星圖失敗:", error);
-        container.innerHTML = "<p style='text-align:center; color:var(--accent-red); font-weight:bold; background:#FFF; padding:10px; border:3px solid #000; box-shadow: 4px 4px 0 #000;'>⚠️ 小鎮村熱線故障，請檢查通訊</p>";
+        container.innerHTML = "<p style='text-align:center; color:var(--xmas-red); font-weight:800; background:var(--xmas-red-light); padding:12px; border-radius:10px; border:2px solid #FECACA;'>⚠️ 聖誕日誌載入失敗，請檢查通訊</p>";
     }
 }
 
-// 詳細視窗與 RCA 邏輯
+// ===== 詳細視窗與 RCA 根因回饋 =====
 window.openHistoryDetail = function(name, month) {
     const modal = $("history-modal");
     const content = $("modal-content");
     const monthPlans = globalHistoryData[name]?.[month] || [];
-    
+
     if (modal) modal.classList.remove("hidden");
 
     if (monthPlans.length === 0) {
-        content.innerHTML = `<h3 style="text-align:center; color:var(--primary-dark); margin:20px 0; font-weight:900;">該月沒有犯罪紀錄 🕊️</h3>`;
+        content.innerHTML = `<h3 style="text-align:center; color:#8A5A5A; margin:20px 0; font-weight:800;">${month} 尚無聖誕任務紀錄 ❄️</h3>`;
         return;
     }
 
     let plansListHtml = monthPlans.map((p, idx) => {
         const isAchieved = p.status === '⭐' || p.status === '⭐️';
-        const statusEmoji = isAchieved ? "💖" : "💥";
-        const statusLabel = isAchieved ? "小鎮村平安" : "犯罪發生";
-        const themeColor = isAchieved ? "var(--bubbles-blue)" : "var(--accent-red)"; 
-        const bgColor = isAchieved ? "#E1F5FE" : "#FFEBEE";    
+        const statusEmoji = isAchieved ? "🎄" : "🕸️";
+        const statusLabel = isAchieved ? "聖誕達標" : "待破關";
+        const themeColor = isAchieved ? "var(--xmas-green)" : "var(--xmas-red)";
+        const bgColor = isAchieved ? "var(--xmas-green-light)" : "var(--xmas-red-light)";
 
         return `
-            <div style="background:#fff; padding:16px; border-radius:10px; margin-bottom:15px; border:3px solid var(--primary-dark); box-shadow: 4px 4px 0px ${themeColor};">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <span style="font-size:13px; font-weight:900; color:var(--primary-dark);">檔案 #${idx + 1}</span>
-                    <span style="background:${bgColor}; color:var(--primary-dark); padding:4px 12px; border-radius:8px; font-size:13px; font-weight:900; border: 2px solid var(--primary-dark);">
+            <div style="background:#FFFFFF; padding:15px; border-radius:12px; margin-bottom:14px; border:1.5px solid #F2D7D7; border-left:6px solid ${themeColor}; box-shadow: 0 2px 6px rgba(158, 25, 25, 0.05);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
+                    <span style="font-size:12.5px; font-weight:800; color:#8A5A5A;">聖誕任務 #${idx + 1}</span>
+                    <span style="background:${bgColor}; color:${themeColor}; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:900; border: 1px solid ${themeColor}44;">
                         ${statusEmoji} ${statusLabel}
                     </span>
                 </div>
-                <div style="font-size:15px; color:#000; line-height:1.6; font-weight:900;"><strong>指令：</strong>${p.plan}</div>
-                <div style="font-size:13.5px; color:#333; margin-top:8px; padding-top:8px; border-top:3px dashed var(--primary-dark); font-weight:700;"><strong>目標：</strong>${p.target}</div>
+                <div style="font-size:15px; color:#2B1E1E; line-height:1.6; font-weight:700;"><strong>計畫：</strong>${p.plan}</div>
+                <div style="font-size:13.5px; color:#5C4747; margin-top:8px; padding-top:8px; border-top:1.5px dashed #ECCACA; font-weight:600;"><strong>目標：</strong>${p.target}</div>
             </div>
         `;
     }).join("");
 
     const hasFailedTask = monthPlans.some(p => !(p.status === "⭐" || p.status === "⭐️"));
     let rcaHtml = "";
-    
+
     if (hasFailedTask) {
         rcaHtml = `
-            <div style="border-top:4px solid var(--primary-dark); margin-top:20px; padding-top:15px;">
-                <h3 style="color:var(--accent-red); text-align:center; font-size:17px; margin-bottom:12px; font-weight:900; letter-spacing:1px; text-shadow:1px 1px 0 #000;">💥 任務失敗原因分析</h3>
-                <select id="rca-reason" style="width:100%; padding:14px; border-radius:8px; border:3px solid var(--primary-dark); font-size:15px; background:#FFF; color:#000; font-weight:900; box-shadow: inset 2px 2px 0 rgba(0,0,0,0.1);">
-                    <option value="外部突發">🐒 遇到魔人啾啾搗亂 (外部突發狀況)</option>
-                    <option value="能力加強">🧪 化學物 X 不足 (名單漏追/能力待加強)</option>
-                    <option value="時間管理">📞 市長一直打電話 (時間管理/頻繁被打斷)</option>
-                    <option value="尋求支援">👨‍🔬 呼叫尤教授支援 (需要主管/同事協助)</option>
-                    <option value="其他">📝 小鎮村熱線異常（面談討論）</option>
+            <div style="border-top:2px dashed #ECCACA; margin-top:18px; padding-top:16px;">
+                <h3 style="color:var(--xmas-red); text-align:center; font-size:16px; margin-bottom:12px; font-weight:900;">🕸️ 蜘蛛感應異常分析</h3>
+                <select id="rca-reason" style="width:100%; padding:13px; border-radius:10px; border:2px solid var(--border); font-size:14.5px; background:#FFF9F9; color:var(--primary-dark); font-weight:800;">
+                    <option value="外部突發">🎃 遇到綠惡魔干擾 (外部突發狀況)</option>
+                    <option value="能力加強">🕸️ 蜘蛛絲發射器卡彈 (名單漏追/熟練度待加強)</option>
+                    <option value="時間管理">❄️ 暴風雪延誤送禮 (時間管理/頻繁被打斷)</option>
+                    <option value="尋求支援">🦸‍♂️ 呼叫復仇者夥伴支援 (需要主管/同事協助)</option>
+                    <option value="其他">📝 聖誕訊號異常（面談討論）</option>
                 </select>
-                <button onclick="submitRCA('${name}', '${month}')" style="width:100%; background:var(--accent-red); color:white; padding:16px; border-radius:12px; margin-top:16px; border:3px solid var(--primary-dark); font-weight:900; font-size:16px; cursor:pointer; box-shadow: 4px 4px 0px var(--primary-dark); transition:transform 0.1s; letter-spacing: 1px; text-shadow: 1px 1px 0 #000;">聯絡市長回報</button>
+                <button onclick="submitRCA('${name}', '${month}', this)" style="width:100%; background:linear-gradient(135deg, #E53935 0%, #C62828 100%); color:#FFFFFF; padding:15px; border-radius:12px; margin-top:14px; border:2px solid #FFFFFF; font-weight:900; font-size:16px; cursor:pointer; box-shadow: 0 4px 0px var(--xmas-red-dark); transition:transform 0.1s; letter-spacing: 1px;">發射蜘蛛絲回報</button>
             </div>
         `;
     }
 
     content.innerHTML = `
-        <h3 style="color:var(--primary-dark); text-align:center; margin:0 0 20px 0; font-weight:900; font-size:22px; letter-spacing:2px; text-shadow:1px 1px 0 rgba(0,0,0,0.2);">✨ ${month} 拯救日誌 </h3>
-        <div style="max-height:350px; overflow-y:auto; padding-right:5px;">${plansListHtml}</div>
+        <h3 style="color:var(--primary-dark); text-align:center; margin:0 0 18px 0; font-weight:900; font-size:21px; letter-spacing:1px;">🎄 ${month} 聖誕奇蹟日誌</h3>
+        <div style="max-height:350px; overflow-y:auto; padding-right:4px;">${plansListHtml}</div>
         ${rcaHtml}
     `;
 };
 
-window.submitRCA = async function(name, month) {
+window.submitRCA = async function(name, month, submitBtn) {
     const reasonEl = document.getElementById("rca-reason");
     if (!reasonEl) return;
-    
-    const reason = reasonEl.value;
-    const submitBtn = event.target; 
 
-    submitBtn.disabled = true;
-    submitBtn.innerText = "熱線傳輸中...";
-    submitBtn.style.background = "#555";
-    submitBtn.style.boxShadow = "0px 0px 0px var(--primary-dark)";
-    submitBtn.style.transform = "translate(4px, 4px)";
+    const reason = reasonEl.value;
+    const btn = submitBtn || null;
+
+    if (btn) {
+        btn.disabled = true;
+        btn.innerText = "蜘蛛絲傳送中...";
+        btn.style.background = "#9E7070";
+        btn.style.boxShadow = "none";
+    }
 
     try {
         await fetch(PROGRESS_API_URL, {
             method: "POST",
-            mode: "no-cors", 
+            mode: "no-cors",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ action: "submitRCA", name: name, month: month, reason: reason })
         });
 
-        alert(`✔️ 回報成功！\n市長已收到「${month} / ${name}」的熱線：\n${reason}`);
-        closeModal(); 
-        
+        showToast(`🎄 回報成功！\n已將「${month} / ${name}」的分析原因送出：\n${reason}`);
+        closeModal();
+
     } catch (e) {
         console.error("RCA 送出失敗:", e);
-        alert("❌ 遭魔人啾啾攔截，請檢查網路連線");
+        showToast("❌ 訊號受暴風雪干擾，請檢查網路連線", true);
     } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "聯絡市長回報";
-        submitBtn.style.background = "var(--accent-red)";
-        submitBtn.style.boxShadow = "4px 4px 0px var(--primary-dark)";
-        submitBtn.style.transform = "none";
+        if (btn) {
+            btn.disabled = false;
+            btn.innerText = "發射蜘蛛絲回報";
+            btn.style.background = "linear-gradient(135deg, #E53935 0%, #C62828 100%)";
+            btn.style.boxShadow = "0 4px 0px var(--xmas-red-dark)";
+        }
     }
 };
 
@@ -763,7 +893,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if($("tab-huddle")) $("tab-huddle").addEventListener("click", () => showView("huddle"));
     if($("tab-plan")) $("tab-plan").addEventListener("click", () => showView("plan"));
     if($("tab-history")) $("tab-history").addEventListener("click", () => showView("history"));
-  
+
     showView("huddle");
     initPlanTab();
 });

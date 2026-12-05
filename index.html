@@ -671,13 +671,17 @@ async function fetchAndRenderProgress() {
 
         Object.entries(groupedTasks).forEach(([staffName, staffTasks]) => {
             const taskRowsHtml = staffTasks.map(task => {
-                // 高達成 (>=80%) 以沉穩墨綠點綴表示成功，衝刺中 (<80%) 使用聖誕紅白斜紋
+                // 高達成 (>=80%) 化為聖誕樹頂的微光金星，衝刺中 (<80%) 維持聖誕紅白雙色斜紋
+                // 💡 若希望「完全達成 100%」才發亮，可將下方 >= 80 改為 >= 100
                 const isHigh = task.percent >= 80;
-                const barColor = isHigh ? "var(--xmas-green)" : "var(--xmas-red)";
-                const badgeBg = isHigh ? "var(--xmas-green-light)" : "var(--xmas-red-light)";
+                const barColor = isHigh ? "#B45309" : "var(--xmas-red)";
+                const badgeBg = isHigh ? "#FEF9C3" : "var(--xmas-red-light)";
+                const badgeBorder = isHigh ? "#F59E0B88" : "#D32F2F55";
                 const barBg = isHigh
-                    ? "linear-gradient(90deg, #164930 0%, #246F48 100%)"
+                    ? ""
                     : "repeating-linear-gradient(-45deg, #D32F2F 0px, #D32F2F 10px, #EF6C6C 10px, #EF6C6C 20px)";
+                const trackClass = isHigh ? "star-track" : "";
+                const barClass = isHigh ? "star-bar" : "";
 
                 return `
                     <div style="margin-bottom: 20px;">

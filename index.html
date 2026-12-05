@@ -15,7 +15,7 @@
 
 <style>
 :root {
-  /* 🎅❄️ 經典聖誕紅 × 純雪白主調 (沉穩墨綠點綴) */
+  /* 🎅❄️ 經典聖誕紅 × 純雪白主調 (沉穩墨綠與星耀金點綴) */
   --bg-red-top: #C62828;       /* 聖誕亮紅 */
   --bg-red-deep: #7A1111;      /* 絲絨深紅 */
   --primary-dark: #4A1515;     /* 主文字深酒紅 (溫潤高對比) */
@@ -26,6 +26,10 @@
   --xmas-green-ink: #123D27;   /* 質感墨綠 (分頁選中主色) */
   --xmas-green-dark: #092215;  /* 極深墨綠陰影 */
   --xmas-green-light: #EBF5EE; /* 極淺綠徽章底色 */
+  --star-gold-deep: #E5A000;   /* 聖誕星耀濃金 (雙色條紋深金) */
+  --star-gold-bright: #FFE169; /* 聖誕星光亮金 (雙色條紋淺金) */
+  --star-gold-text: #A66800;   /* 高對比暖琥珀金 (文字與徽章數字) */
+  --star-gold-light: #FFFBEB;  /* 星光暖奶油底色 */
   --snow-white: #FFFFFF;       /* 純淨雪白 */
   --border: #F2D7D7;           /* 淡粉雪邊框 */
   --card-bg: #FFFFFF;          /* 純白卡片底色 */
@@ -237,6 +241,124 @@ input:focus, select:focus {
   border-color: var(--xmas-red);
   background: #FFFFFF;
   box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.16);
+}
+
+/* =============== ⭐ 今日出擊：進度條樣式 (衝刺紅條 × 聖誕星星光暈金條) =============== */
+.progress-track {
+  background: #FAF0F0;
+  height: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid #F2D7D7;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* 高達成外框：散發如聖誕樹星星般的金色柔和光暈 */
+.progress-track-gold {
+  background: #FFFDF2;
+  border: 1.5px solid #F2C94C;
+  box-shadow:
+    inset 0 1px 3px rgba(184, 116, 0, 0.12),
+    0 0 10px rgba(255, 204, 51, 0.62),
+    0 0 20px rgba(255, 220, 96, 0.36);
+  animation: starGoldHalo 2.8s ease-in-out infinite;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+/* 進行中 (<80%)：經典聖誕紅雙色斜紋 */
+.progress-bar-red {
+  background: repeating-linear-gradient(
+    -45deg,
+    #D32F2F 0px, #D32F2F 10px,
+    #EF6C6C 10px, #EF6C6C 20px
+  );
+}
+
+/* 高達成 (>=80%)：雙色相間星耀金斜紋 + 立體星光反光 */
+.progress-bar-gold {
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--star-gold-deep) 0px, var(--star-gold-deep) 10px,
+    var(--star-gold-bright) 10px, var(--star-gold-bright) 20px
+  );
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.82),
+    inset 0 -1.5px 2px rgba(176, 110, 0, 0.24),
+    0 0 10px rgba(255, 212, 66, 0.85);
+}
+
+/* 如星芒般緩緩流過的高光光澤 */
+.progress-bar-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -65%;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  animation: starGoldShimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 達成數徽章：星光金與聖誕紅 */
+.progress-badge {
+  font-weight: 900;
+  font-size: 14.5px;
+  padding: 2px 9px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.progress-badge-red {
+  color: var(--xmas-red);
+  background: var(--xmas-red-light);
+  border: 1.5px solid rgba(211, 47, 47, 0.35);
+}
+
+.progress-badge-gold {
+  color: var(--star-gold-text);
+  background: linear-gradient(180deg, #FFFDF2 0%, #FFF3BF 100%);
+  border: 1.5px solid rgba(229, 160, 0, 0.65);
+  box-shadow: 0 0 9px rgba(255, 208, 60, 0.48);
+}
+
+.progress-energy-gold {
+  color: var(--star-gold-text);
+  text-shadow: 0 0 8px rgba(255, 214, 77, 0.6);
+}
+
+@keyframes starGoldHalo {
+  0%, 100% {
+    box-shadow:
+      inset 0 1px 3px rgba(184, 116, 0, 0.12),
+      0 0 8px rgba(255, 204, 51, 0.52),
+      0 0 16px rgba(255, 220, 96, 0.28);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 3px rgba(184, 116, 0, 0.12),
+      0 0 14px rgba(255, 208, 45, 0.9),
+      0 0 26px rgba(255, 226, 108, 0.55);
+  }
+}
+
+@keyframes starGoldShimmer {
+  0%   { left: -65%; }
+  52%  { left: 135%; }
+  100% { left: 135%; }
 }
 
 /* =============== ❄️☃️ 冬日漫天雪花與雪人動態特效 =============== */
@@ -646,7 +768,7 @@ function initPlanTab() {
     renderPlans();
 }
 
-// ===== 進度條渲染 (紅白拐杖糖衝刺 / 沉穩墨綠達標點綴) =====
+// ===== 進度條渲染 (進行中：聖誕紅雙色斜紋 / 高達成：聖誕星光光暈雙色金斜紋) =====
 async function fetchAndRenderProgress() {
     const container = $("progress-dashboard");
     if (!container) return;
@@ -671,24 +793,25 @@ async function fetchAndRenderProgress() {
 
         Object.entries(groupedTasks).forEach(([staffName, staffTasks]) => {
             const taskRowsHtml = staffTasks.map(task => {
-                // 高達成 (>=80%) 以沉穩墨綠點綴表示成功，衝刺中 (<80%) 使用聖誕紅白斜紋
+                // 高達成 (>=80%) 使用亮著金色光暈的雙色星耀金，進行中 (<80%) 使用聖誕紅雙色斜紋
                 const isHigh = task.percent >= 80;
-                const barColor = isHigh ? "var(--xmas-green)" : "var(--xmas-red)";
-                const badgeBg = isHigh ? "var(--xmas-green-light)" : "var(--xmas-red-light)";
-                const barBg = isHigh
-                    ? "linear-gradient(90deg, #164930 0%, #246F48 100%)"
-                    : "repeating-linear-gradient(-45deg, #D32F2F 0px, #D32F2F 10px, #EF6C6C 10px, #EF6C6C 20px)";
+                const fillWidth = Math.min(Math.max(num(task.percent), 0), 100);
+                const badgeClass = isHigh ? "progress-badge progress-badge-gold" : "progress-badge progress-badge-red";
+                const trackClass = isHigh ? "progress-track progress-track-gold" : "progress-track";
+                const barClass = isHigh ? "progress-bar-fill progress-bar-gold" : "progress-bar-fill progress-bar-red";
+                const energyLabel = isHigh ? `⭐ 聖誕能量 ${task.percent}%` : `聖誕能量 ${task.percent}%`;
+                const energyClass = isHigh ? "progress-energy-gold" : "";
 
                 return `
                     <div style="margin-bottom: 20px;">
                         <div style="display:flex; justify-content:space-between; align-items:end; margin-bottom:8px; gap:8px;">
                             <span style="font-size:15px; font-weight:800; color:var(--primary-dark);">${task.taskName}</span>
-                            <span style="font-weight:900; color:${barColor}; font-size:14.5px; background:${badgeBg}; padding:2px 9px; border-radius:8px; border: 1.5px solid ${barColor}55; white-space:nowrap;">${task.completed} / ${task.target}</span>
+                            <span class="${badgeClass}">${task.completed} / ${task.target}</span>
                         </div>
-                        <div style="background:#FAF0F0; height:15px; border-radius:10px; overflow:hidden; border: 1.5px solid #F2D7D7; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);">
-                            <div style="background:${barBg}; width:${task.percent}%; height:100%; transition:width 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67); border-radius:10px;"></div>
+                        <div class="${trackClass}">
+                            <div class="${barClass}" style="width:${fillWidth}%;"></div>
                         </div>
-                        <div style="text-align:right; font-size:12px; color:#8A5A5A; margin-top:6px; font-weight:800;">聖誕能量 ${task.percent}%</div>
+                        <div class="${energyClass}" style="text-align:right; font-size:12px; ${isHigh ? "" : "color:#8A5A5A;"} margin-top:6px; font-weight:800;">${energyLabel}</div>
                     </div>
                 `;
             }).join("");
